@@ -34,10 +34,11 @@ body {
 .logout-btn {
     background:#ff4d4f;
     color:white;
-    padding:8px 14px;
+    padding:8px 10px;
     text-decoration:none;
     border-radius:6px;
     font-weight:600;
+    margin-right: 22px;
 }
 
 .container {
@@ -178,6 +179,25 @@ tbody tr:hover {
 </div>
 
 <div class="card">
+<%
+    int size = 10;
+    if(request.getAttribute("size") != null){
+        size = (int) request.getAttribute("size");
+    }
+%>
+
+<div style="margin-bottom:15px;">
+    Show
+    <form method="get" action="ListStudentServlet" style="display:inline;">
+        <select name="size" onchange="this.form.submit()">
+            <option value="5"  <%= size==5 ? "selected" : "" %>>5</option>
+            <option value="10" <%= size==10 ? "selected" : "" %>>10</option>
+            <option value="15" <%= size==15 ? "selected" : "" %>>15</option>
+            <option value="20" <%= size==20 ? "selected" : "" %>>20</option> 
+        </select>
+        entries
+    </form>
+</div>
 
 <table>
 <thead>
@@ -237,10 +257,10 @@ if(list != null && !list.isEmpty()){
 </table>
 
 <!-- ===== PAGINATION BELOW TABLE ===== -->
-
 <div class="pagination">
 
 <%
+  
     int pagesToShow = 3;
     int startPage = ((currentPage - 1) / pagesToShow) * pagesToShow + 1;
     int endPage = startPage + pagesToShow - 1;
@@ -249,38 +269,38 @@ if(list != null && !list.isEmpty()){
         endPage = totalPages;
     }
 
-    // Previous Button
+    /* Previous */
     if(currentPage > 1){
 %>
-        <a href="ListStudentServlet?page=<%=currentPage-1%>">Previous</a>
+    <a href="ListStudentServlet?page=<%=currentPage-1%>&size=<%=size%>">Previous</a>
 <%
     } else {
 %>
-        <span class="disabled">Previous</span>
+    <span class="disabled">Previous</span>
 <%
     }
 
-    // Page Numbers
+    /* Page Numbers */
     for(int i = startPage; i <= endPage; i++){
         if(i == currentPage){
 %>
-            <span class="active"><%=i%></span>
+    <span class="active"><%=i%></span>
 <%
         } else {
 %>
-            <a href="ListStudentServlet?page=<%=i%>"><%=i%></a>
+    <a href="ListStudentServlet?page=<%=i%>&size=<%=size%>"><%=i%></a>
 <%
         }
     }
 
-    // Next Button
+    /* Next */
     if(currentPage < totalPages){
 %>
-        <a href="ListStudentServlet?page=<%=currentPage+1%>">Next</a>
+    <a href="ListStudentServlet?page=<%=currentPage+1%>&size=<%=size%>">Next</a>
 <%
     } else {
 %>
-        <span class="disabled">Next</span>
+    <span class="disabled">Next</span>
 <%
     }
 %>

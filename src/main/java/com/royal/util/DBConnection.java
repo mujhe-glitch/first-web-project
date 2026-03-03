@@ -20,7 +20,7 @@ private static Connection conn = null;
 		
 	}
 	
-	private static Connection getConnection() 
+	public static Connection getConnection() 
 	{
 		Connection conn = null;
 		try 

@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-
+import java.util.List;
 import com.royal.bean.StudentBean;
 import com.royal.util.DBConnection;
 
@@ -180,55 +180,54 @@ public class StudentDao
 
 	        return list;
 	 }
-	public ArrayList<StudentBean> getAllStudentRecords() 
-	{
-		String selectQuery = "SELECT * FROM student";
-		
-		Connection conn = DBConnection.getDBInstance();
-		Statement stmt = null;
-		ResultSet rs = null;
-		StudentBean sbean = null;
-		ArrayList<StudentBean> list = new ArrayList<StudentBean>();
-		if (conn != null) 
-		{
-			try 
-			{
-				stmt = conn.createStatement();
-			
-				rs = stmt.executeQuery(selectQuery);
-				
-				while(rs.next()) 
-				{
-					int id = rs.getInt(1);
-					String fullName  = rs.getString(2);
-					int age = rs.getInt(3);
-					String course = rs.getString(4);
-					String gender = rs.getString(5);
-					String hobbiesStr = rs.getString(6);
-					String dob  = rs.getString(7);
-					String email = rs.getString(8);
-					String mobile = rs.getString(9);
-					String address = rs.getString(10);
-					
-					// String -- String Array --- ,
-					
-					String hobbies[] = hobbiesStr.split(",");
-					
-					sbean = new StudentBean(id, fullName, age, course, gender, hobbies, dob, email, mobile, address);
-					list.add(sbean);
-				}
-				
-			} catch (SQLException e) 
-			{
-				e.printStackTrace();
-			}
-		} else 
-		{
-			System.out.println("StudentDao---getAllStudentRecords() DB not connected");
-		}
-		return list;
-	}
-	
+	 public ArrayList<StudentBean> getAllStudentRecords() {
+
+	        String selectQuery = "SELECT * FROM student";
+
+	        Connection conn = DBConnection.getDBInstance();
+	        Statement stmt = null;
+	        ResultSet rs = null;
+	        StudentBean sbean = null;
+
+	        ArrayList<StudentBean> list = new ArrayList<StudentBean>();
+
+	        if (conn != null) {
+	            try {
+	                stmt = conn.createStatement();
+	                rs = stmt.executeQuery(selectQuery);
+
+	                while (rs.next()) {
+
+	                    int id = rs.getInt(1);
+	                    String fullName = rs.getString(2);
+	                    int age = rs.getInt(3);
+	                    String course = rs.getString(4);
+	                    String gender = rs.getString(5);
+	                    String hobbiesStr = rs.getString(6);
+	                    String dob = rs.getString(7);
+	                    String email = rs.getString(8);
+	                    String mobile = rs.getString(9);
+	                    String address = rs.getString(10);
+
+	                    String hobbies[] = hobbiesStr.split(",");
+
+	                    sbean = new StudentBean(id, fullName, age, course,
+	                            gender, hobbies, dob, email, mobile, address);
+
+	                    list.add(sbean);
+	                }
+
+	            } catch (SQLException e) {
+	                e.printStackTrace();
+	            }
+	        } else {
+	            System.out.println("StudentDao---getAllStudentRecords() DB not connected");
+	        }
+
+	        return list;
+	    }
+
+
 	public boolean isUserEmailUnique(String email) 
 	{
 		String isAvailableEmailQuery = "SELECT * from student WHERE email='"+email+"'";
@@ -261,6 +260,50 @@ public class StudentDao
 		}
 		return true;
 	}
+	public ArrayList<StudentBean> getStudents(int start, int limit) {
+
+	    ArrayList<StudentBean> list = new ArrayList<>();
+
+	    try {
+	        Connection conn = DBConnection.getDBInstance();
+
+	        String sql = "SELECT * FROM student LIMIT ?, ?";
+	        PreparedStatement pstmt = conn.prepareStatement(sql);
+
+	        pstmt.setInt(1, start);
+	        pstmt.setInt(2, limit);
+
+	        ResultSet rs = pstmt.executeQuery();
+
+	        while (rs.next()) {
+
+	            String hobbiesStr = rs.getString("hobbies");
+	            String hobbies[] = hobbiesStr.split(",");
+
+	            StudentBean sbean = new StudentBean(
+	                    rs.getInt("id"),
+	                    rs.getString("full_name"),        // ✅ correct column name
+	                    rs.getInt("age"),
+	                    rs.getString("course"),
+	                    rs.getString("gender"),
+	                    hobbies,
+	                    rs.getString("date_of_birth"),
+	                    rs.getString("email"),
+	                    rs.getString("mobile"),
+	                    rs.getString("address")
+	            );
+
+	            list.add(sbean);
+	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+
+	    return list;
+	}
+
+
 	public int getTotalRecords() 
 	{
 		int count = 0;

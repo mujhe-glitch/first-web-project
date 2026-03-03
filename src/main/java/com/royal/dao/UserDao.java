@@ -32,6 +32,7 @@ public class UserDao
 			
 				if(rs.next()) 
 				{
+					
 					int id = rs.getInt(1);
 					String name = rs.getString(2);
 					String email = rs.getString(3);
@@ -39,7 +40,6 @@ public class UserDao
 					
 					userBean = new UserBean(id, name, email, password1);
 				}
-				
 			} catch (SQLException e) 
 			{
 				e.printStackTrace();

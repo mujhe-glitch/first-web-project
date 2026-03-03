@@ -10,6 +10,66 @@
     <welcome-file-list>
   	<welcome-file>login.jsp</welcome-file>
   </welcome-file-list>
+  
+  
+  	<filter>
+		<filter-name>TestFilter</filter-name>
+		<filter-class>com.royal.filter.TestFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>TestFilter</filter-name>
+		<url-pattern>/TwentyServlet</url-pattern>	
+	</filter-mapping>
+  
+  <listener>
+		<display-name>TestHttpSessionListener</display-name>
+		<listener-class>com.royal.listener.TestHttpSessionListener</listener-class>
+	</listener>
+	
+	
+	<listener>
+		<display-name>TestHttpSessionAttrubuteListener</display-name>
+		<listener-class>com.royal.listener.TestHttpSessionAttrubuteListener</listener-class>
+	</listener>
+	
+	<listener>
+		<display-name>TestServletContextListener</display-name>
+		<listener-class>com.royal.listener.TestServletContextListener</listener-class>
+	</listener>
+	
+	<listener>
+		<display-name>TestServletContextAttributeListener</display-name>
+		<listener-class>com.royal.listener.TestServletContextAttributeListener</listener-class>
+	</listener>
+	
+		<servlet>
+		<servlet-name>TwentyServlet</servlet-name>
+		<servlet-class>com.royal.controller.TwentyServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>TwentyServlet</servlet-name>
+		<url-pattern>/TwentyServlet</url-pattern>	
+	</servlet-mapping> 
+  <listener>
+  		<display-name>TestServletRequestListener</display-name>
+  		<listener-class>com.royal.listener.TestServletRequestListener</listener-class>
+  </listener>
+  <servlet>
+		<servlet-name>SeventeenServlet</servlet-name>
+		<servlet-class>com.royal.controller.SeventeenServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>SeventeenServlet</servlet-name>
+		<url-pattern>/SeventeenServlet</url-pattern>	
+	</servlet-mapping>
+	<servlet>
+		<servlet-name>EighteenServlet</servlet-name>
+		<servlet-class>com.royal.controller.EighteenServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>EighteenServlet</servlet-name>
+		<url-pattern>/EighteenServlet</url-pattern>	
+	</servlet-mapping>
   <servlet>
 		<servlet-name>LogoutServlet</servlet-name>
 		<servlet-class>com.royal.controller.LogoutServlet</servlet-class>
